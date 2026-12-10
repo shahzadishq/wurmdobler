@@ -159,6 +159,29 @@
   var gsap = window.gsap, ST = window.ScrollTrigger;
   gsap.registerPlugin(ST);
 
+  /* ---------- One-shot reveals via IntersectionObserver ----------
+     Entrance animations start when the element is really on screen
+     (independent of ScrollTrigger start positions, which drift when the pinned
+     services section or late-loading images change the page height).
+     If the element is already above the viewport (reload mid-page / anchor jump)
+     it is shown immediately, so content can never stay hidden. */
+  function onView(el, fn, margin) {
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting || en.boundingClientRect.bottom < 0) { io.disconnect(); fn(); }
+      });
+    }, { rootMargin: margin || "0px 0px -10% 0px" });
+    io.observe(el);
+  }
+  function reveal(targets, vars, trigger, margin) {
+    var els = gsap.utils.toArray(targets);
+    if (!els.length) return;
+    var tw = gsap.from(els, Object.assign({ paused: true, clearProps: "transform,opacity,visibility,clipPath" }, vars));
+    onView(typeof trigger === "string" ? document.querySelector(trigger) : (trigger || els[0]), function () { tw.play(); }, margin);
+  }
+
   /* ---------- Smooth scroll (Lenis) ---------- */
   var lenis = null;
   if (typeof window.Lenis !== "undefined" && !reduce) {
@@ -285,11 +308,11 @@
   /* ---------- Generic headline reveals ---------- */
   document.querySelectorAll("[data-split-lines]").forEach(function (el) {
     var parts = splitLines(el);
-    gsap.from(parts, { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.05, scrollTrigger: { trigger: el, start: "top 85%" } });
+    reveal(parts, { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.05 }, el);
   });
   gsap.utils.toArray(".eyebrow, .works-lead, .process-lead, .hero-lead, .brands-label").forEach(function (el) {
     if (el.closest(".hero, .expand")) return;
-    gsap.from(el, { autoAlpha: 0, y: 24, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%" } });
+    reveal(el, { autoAlpha: 0, y: 24, duration: 1, ease: "expo.out" }, el, "0px 0px -5% 0px");
   });
 
   /* ---------- Expanding image ---------- */
@@ -298,9 +321,9 @@
   exTl
     .fromTo("#expandFrame", { clipPath: "inset(24% 32% 24% 32% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power2.inOut", duration: 1 }, 0)
     .fromTo("#expandFrame img", { scale: 1.35 }, { scale: 1, ease: "power2.inOut", duration: 1 }, 0)
-    .to(".expand-shade", { opacity: 1, duration: 0.4 }, 0.55)
-    .from(".expand-title .lni", { yPercent: 110, stagger: 0.08, duration: 0.35, ease: "power3.out" }, 0.6)
-    .from(".expand-copy .eyebrow, .expand-sub", { autoAlpha: 0, y: 30, stagger: 0.08, duration: 0.3 }, 0.7);
+    .to(".expand-shade", { opacity: 1, duration: 0.4 }, 0.3)
+    .from(".expand-title .lni", { yPercent: 110, stagger: 0.06, duration: 0.3, ease: "power3.out" }, 0.32)
+    .from(".expand-copy .eyebrow, .expand-sub", { autoAlpha: 0, y: 30, stagger: 0.06, duration: 0.25 }, 0.42);
 
   /* ---------- Horizontal services ---------- */
   mm.add("(min-width: 861px)", function () {
@@ -318,27 +341,28 @@
     gsap.utils.toArray(".svc-media img").forEach(function (img) {
       gsap.fromTo(img, { xPercent: -8 }, { xPercent: 8, ease: "none", scrollTrigger: { trigger: img.closest(".svc"), containerAnimation: tween, start: "left right", end: "right left", scrub: true } });
     });
-    gsap.from(".svc", { y: 80, autoAlpha: 0, duration: 1.2, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: "#hscroll", start: "top 75%" } });
+    // fade only, no vertical offset, so the cards always end up on one line
+    reveal(".svc", { autoAlpha: 0, duration: 1, ease: "power2.out", stagger: 0.06 }, "#hscroll", "0px 0px -20% 0px");
   });
   mm.add("(max-width: 860px)", function () {
     gsap.utils.toArray(".svc").forEach(function (c) {
-      gsap.from(c, { y: 60, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: c, start: "top 88%" } });
+      reveal(c, { y: 50, autoAlpha: 0, duration: 1, ease: "expo.out" }, c);
     });
   });
 
   /* ---------- Counters ---------- */
   document.querySelectorAll("[data-count]").forEach(function (el) {
     var end = parseFloat(el.dataset.count), o = { v: 0 };
-    ST.create({
-      trigger: el, start: "top 88%", once: true,
-      onEnter: function () { gsap.to(o, { v: end, duration: 2.2, ease: "expo.out", onUpdate: function () { el.textContent = Math.round(o.v); } }); }
-    });
+    onView(el, function () { gsap.to(o, { v: end, duration: 2.2, ease: "expo.out", onUpdate: function () { el.textContent = Math.round(o.v); } }); });
   });
-  gsap.from(".stat", { y: 50, autoAlpha: 0, duration: 1.1, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: ".stats", start: "top 80%" } });
+  reveal(".stat", { y: 50, autoAlpha: 0, duration: 1.1, ease: "expo.out", stagger: 0.1 }, ".stats");
 
   /* ---------- Light section entrance ---------- */
-  gsap.fromTo(".light-stage", { clipPath: "inset(8% 6% 8% 6% round 32px)" }, { clipPath: "inset(0% 0% 0% 0% round 32px)", ease: "none", scrollTrigger: { trigger: ".light", start: "top bottom", end: "top 20%", scrub: true } });
-  gsap.fromTo(".light-img", { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".light", start: "top bottom", end: "bottom top", scrub: true } });
+  /* Client feedback 3: no clip-path inset animation any more - it left a second, misaligned
+     rounded edge inside the frame. The frame stays fixed; only the photo zooms inside it
+     (never below 1.06, so it always covers the rounded frame completely). */
+  gsap.fromTo(".light-img", { scale: 1.2 }, { scale: 1.06, ease: "none", scrollTrigger: { trigger: ".light", start: "top bottom", end: "bottom top", scrub: true } });
+  reveal(".light-copy", { y: 40, autoAlpha: 0, duration: 1.1, ease: "expo.out" }, ".light", "0px 0px -25% 0px");
 
   /* ---------- Works: column parallax + image reveal ---------- */
   mm.add("(min-width: 861px)", function () {
@@ -348,7 +372,7 @@
     });
   });
   gsap.utils.toArray(".work").forEach(function (w) {
-    gsap.fromTo(w, { clipPath: "inset(100% 0% 0% 0% round 22px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: w, start: "top 92%" } });
+    reveal(w, { clipPath: "inset(100% 0% 0% 0% round 22px)", duration: 1.4, ease: "expo.inOut" }, w, "0px 0px -5% 0px");
   });
 
   /* ---------- Kinetic rows tied to scroll ---------- */
@@ -364,18 +388,18 @@
   });
 
   /* ---------- Partner entrance ---------- */
-  gsap.from(".pimgs", { clipPath: "inset(12% 12% 12% 12% round 30px)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".partner", start: "top 70%" } });
-  gsap.from(".pfloat", { x: -60, autoAlpha: 0, duration: 1.2, ease: "expo.out", delay: .5, scrollTrigger: { trigger: ".partner", start: "top 70%" } });
-  gsap.from(".ppane.is-active li", { y: 24, autoAlpha: 0, duration: .9, ease: "expo.out", stagger: .05, scrollTrigger: { trigger: ".ppanes", start: "top 85%" } });
-  gsap.from(".ptabs, .partner-lead", { y: 24, autoAlpha: 0, duration: 1, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: ".partner-lead", start: "top 88%" } });
+  reveal(".pimgs", { clipPath: "inset(12% 12% 12% 12% round 30px)", duration: 1.6, ease: "expo.inOut" }, ".pimgs");
+  reveal(".pfloat", { x: -60, autoAlpha: 0, duration: 1.2, ease: "expo.out", delay: .5 }, ".pimgs");
+  reveal(".ppane.is-active li", { y: 24, autoAlpha: 0, duration: .9, ease: "expo.out", stagger: .05 }, ".ppanes");
+  reveal(".ptabs, .partner-lead", { y: 24, autoAlpha: 0, duration: 1, ease: "expo.out", stagger: .1 }, ".partner-lead");
 
   /* ---------- Locations / CTA ---------- */
-  gsap.from(".loc", { y: 80, autoAlpha: 0, duration: 1.2, ease: "expo.out", stagger: 0.12, scrollTrigger: { trigger: ".locs-grid", start: "top 85%" } });
-  gsap.from(".cta-title .lni", { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: ".cta", start: "top 70%" } });
-  gsap.from(".cta-orb", { scale: 0, rotate: -90, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".cta-row", start: "top 85%" } });
-  gsap.from(".cta-line", { x: 60, autoAlpha: 0, duration: 1.1, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: ".cta-row", start: "top 85%" } });
+  reveal(".loc", { y: 80, autoAlpha: 0, duration: 1.2, ease: "expo.out", stagger: 0.12 }, ".locs-grid");
+  reveal(".cta-title .lni", { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: 0.1 }, ".cta-title");
+  reveal(".cta-orb", { scale: 0, rotate: -90, duration: 1.4, ease: "expo.out" }, ".cta-row");
+  reveal(".cta-line", { x: 60, autoAlpha: 0, duration: 1.1, ease: "expo.out", stagger: 0.1 }, ".cta-row");
   gsap.to(".cta-glow", { xPercent: -60, yPercent: 40, ease: "none", scrollTrigger: { trigger: ".cta", start: "top bottom", end: "bottom top", scrub: true } });
-  gsap.from(".ftr-mega span", { yPercent: 60, autoAlpha: 0, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: ".ftr-mega", start: "top 95%" } });
+  reveal(".ftr-mega span", { yPercent: 60, autoAlpha: 0, duration: 1.6, ease: "expo.out" }, ".ftr-mega", "0px");
 
   /* ---------- Magnetic elements ---------- */
   if (fine && !reduce) {
@@ -410,5 +434,15 @@
     });
   }
 
-  window.addEventListener("load", function () { ST.refresh(); });
+  /* ---------- Keep scroll-linked positions correct ----------
+     Triggers are re-sorted into page order (pinned services section first)
+     and recalculated whenever images finish loading or the page height changes. */
+  var refreshT;
+  function softRefresh() { clearTimeout(refreshT); refreshT = setTimeout(function () { ST.refresh(); }, 150); }
+  window.addEventListener("load", function () { ST.refresh(); if (ST.sort) { ST.sort(); ST.refresh(); } });
+  document.querySelectorAll("img").forEach(function (img) { if (!img.complete) img.addEventListener("load", softRefresh, { once: true }); });
+  if ("ResizeObserver" in window) {
+    var lastH = 0;
+    new ResizeObserver(function () { var h = document.body.scrollHeight; if (Math.abs(h - lastH) > 2) { lastH = h; softRefresh(); } }).observe(document.body);
+  }
 })();

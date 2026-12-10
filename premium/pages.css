@@ -50,7 +50,7 @@ body.page { overflow-x: hidden; }
 .split-media { position: relative; padding: 0 0 70px 60px; }
 .pimg-main { border-radius: 30px; overflow: hidden; aspect-ratio: 4 / 4.6; box-shadow: 0 60px 100px -60px rgba(22,23,28,.55); }
 .pimg-main img, .pimg-small img { width: 100%; height: 100%; object-fit: cover; }
-.pimg-small { position: absolute; left: 0; bottom: 0; width: 44%; aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; border: 8px solid var(--bg); box-shadow: 0 40px 70px -40px rgba(22,23,28,.6); }
+.pimg-small { position: absolute; left: 0; bottom: 0; width: 60%; aspect-ratio: 5 / 4; border-radius: 22px; overflow: hidden; border: 8px solid var(--bg); box-shadow: 0 40px 70px -40px rgba(22,23,28,.6); }
 .split-media .pfloat { left: auto; right: -20px; bottom: 120px; }
 
 /* stats strip */
@@ -63,7 +63,7 @@ body.page { overflow-x: hidden; }
 
 /* certificates */
 .certs-sec { overflow: hidden; }
-.certs-sec::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: url("../assets/patterns/aw-pattern-red.png") right top / 820px auto repeat; opacity: .07;
+.certs-sec::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: url("../assets/patterns/aw-pattern-red.webp") right top / 820px auto repeat; opacity: .07;
   -webkit-mask-image: radial-gradient(ellipse 60% 70% at 100% 0%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse 60% 70% at 100% 0%, #000 0%, transparent 70%); }
 .certs { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .cert { text-align: left; color: inherit; font: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 14px; cursor: pointer; transition: transform .7s var(--ease), border-color .4s, box-shadow .7s var(--ease); }
@@ -90,7 +90,7 @@ body.page { overflow-x: hidden; }
 
 /* quote */
 .quote-sec { overflow: hidden; }
-.quote-bg { position: absolute; inset: 0; background: url("../assets/patterns/circuit.png") center / cover no-repeat; opacity: .45; pointer-events: none; }
+.quote-bg { position: absolute; inset: 0; background: url("../assets/patterns/circuit.webp") center / cover no-repeat; opacity: .45; pointer-events: none; }
 .quote { position: relative; display: grid; grid-template-columns: auto 1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
 .quote-img { position: relative; width: clamp(160px, 18vw, 240px); aspect-ratio: 1; }
 .quote-img img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; position: relative; z-index: 1; }
@@ -280,3 +280,75 @@ a.cinfo-card:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -45px 
 .cert-cap b { min-width: 0; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
 @media (max-width: 860px) { .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .srow-media img.img-right { object-position: 85% 50%; }
+
+
+/* ---------- Shared footer refinements (keep subpages in sync with homepage) ---------- */
+.ftr-top.ftr-top-5 {
+  grid-template-columns: 1.35fr 1fr .85fr .7fr 1.9fr;
+  gap: clamp(24px, 2.3vw, 36px);
+  align-items: start;
+}
+.ftr-top.ftr-top-5 .ftr-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 8px;
+}
+.ftr-top.ftr-top-5 .ftr-contact li { min-width: 0; margin-bottom: 0; }
+.ftr-top.ftr-top-5 .ftr-contact li:nth-child(3) { grid-column: 1 / -1; }
+.ftr-top.ftr-top-5 .ftr-contact li > a,
+.ftr-top.ftr-top-5 .ftr-contact li > span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 1240px) {
+  .ftr-top.ftr-top-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .ftr-top.ftr-top-5 .ftr-brand,
+  .ftr-top.ftr-top-5 > div:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .ftr-top.ftr-top-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 22px; }
+  .ftr-top.ftr-top-5 .ftr-brand,
+  .ftr-top.ftr-top-5 > div:last-child { grid-column: 1 / -1; }
+  .ftr-top.ftr-top-5 .ftr-contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 380px) {
+  .ftr-top.ftr-top-5 .ftr-contact { grid-template-columns: 1fr; }
+  .ftr-top.ftr-top-5 .ftr-contact li:nth-child(3) { grid-column: auto; }
+}
+
+/* ============================================================
+   Client feedback 2 (Nov 2026)
+   ============================================================ */
+/* No mouse-over image animations on any page */
+.srow-media img, .cert-img img { transition: none !important; transform: none !important; }
+.cert:hover { transform: none; }
+
+/* FAQ hero: "Unsere Antworten" both red */
+.phero-title .t-red { color: var(--red); }
+
+/* Kernbohrungen: several paragraphs */
+.srow-copy p[data-reveal] + p[data-reveal] { margin-top: 14px; }
+
+/* Netzwerktechnik row: keep the cabled racks in frame */
+.srow-media img.img-left { object-position: 0% 50%; }
+
+/* Client feedback 3: FAQ intro text */
+.faq-intro { max-width: 680px; margin: -18px 0 28px; color: rgba(22, 23, 28, .66); line-height: 1.7; }
+
+/* Footer contact: one clean column on subpages too (overrides the 2-column grid above) */
+.ftr-top.ftr-top-5 .ftr-contact { display: flex; flex-direction: column; gap: 10px; }
+.ftr-top.ftr-top-5 .ftr-contact li:nth-child(3) { grid-column: auto; }
+.ftr-top.ftr-top-5 .ftr-contact li > a,
+.ftr-top.ftr-top-5 .ftr-contact li > span { overflow-wrap: normal; word-break: normal; }
+.ftr-top.ftr-top-5 .ftr-contact li:not(:nth-child(3)) > a,
+.ftr-top.ftr-top-5 .ftr-contact li:not(:nth-child(3)) > span { white-space: nowrap; }
+@media (max-width: 380px) {
+  .ftr-top.ftr-top-5 .ftr-contact li > a, .ftr-top.ftr-top-5 .ftr-contact li > span { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Mobile hero stability (FAQ report 27.11.2026): stable viewport units, no zoom animation, isolated repaints */
+.phero { min-height: 82svh; contain: paint; }
+.phero-sm { min-height: 58svh; }
+@media (max-width: 860px) {
+  .phero { min-height: 74svh; }
+  .phero-sm { min-height: 50svh; }
+  .phero-media img { animation: none; transform: none; }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "AW Elektrotechnik",
+  "short_name": "AW Elektro",
+  "lang": "de",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0d0e12",
+  "theme_color": "#0d0e12",
+  "icons": [
+    {
+      "src": "/assets/img/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

@@ -58,7 +58,9 @@
   function onScroll() {
     var sy = window.scrollY;
     hdr.classList.toggle("is-scrolled", sy > 40);
-    if (!body.classList.contains("menu-open")) hdr.classList.toggle("is-hidden", sy > lastY && sy > 400);
+    var dy = sy - lastY;
+    if (Math.abs(dy) < 8) return; /* ignore tiny touch jitter so the header does not flicker */
+    if (!body.classList.contains("menu-open")) hdr.classList.toggle("is-hidden", dy > 0 && sy > 400);
     lastY = sy;
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -83,7 +85,7 @@
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 }); /* threshold 0: very tall blocks (e.g. AGB text on mobile) must reveal too */
     els.forEach(function (el) { io.observe(el); });
   } else {
     els.forEach(function (el) { el.classList.add("in"); });
