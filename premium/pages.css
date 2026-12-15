@@ -106,7 +106,6 @@ body.page { overflow-x: hidden; }
 .jump-inner::-webkit-scrollbar { display: none; }
 .jump a { flex-shrink: 0; padding: 9px 16px; border-radius: 99px; font-size: .82rem; font-weight: 600; color: var(--soft); background: var(--surface); transition: background .3s, color .3s; }
 .jump a:hover, .jump a.is-active { background: var(--red); color: #fff; }
-.page .hdr.is-scrolled ~ main .jump, .jump { top: 0; }
 .services-list { padding-top: clamp(70px, 10vh, 110px); }
 .srow { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; padding: clamp(40px, 7vh, 80px) 0; scroll-margin-top: 150px; }
 .srow + .srow { border-top: 1px solid var(--line); }
@@ -352,3 +351,7 @@ a.cinfo-card:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -45px 
   .phero-sm { min-height: 50svh; }
   .phero-media img { animation: none; transform: none; }
 }
+
+/* Service tabs follow the header: below it while it is shown, at the very top when it hides (no overlap/jump) */
+.jump { top: var(--hdr-h, 74px); transition: top .45s var(--ease); }
+body.hdr-hidden .jump { top: 0; }

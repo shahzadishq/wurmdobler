@@ -856,8 +856,9 @@ html.pop-lock, html.pop-lock body { overflow: hidden; }
   .work figcaption { padding: 40px 12px 12px; }
   .work figcaption span { font-size: .56rem; letter-spacing: .14em; }
   .work figcaption b { font-size: .92rem; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
-  /* Hero: tone down the KNX switch photo so its printed labels don't clash with the headline */
-  .hero-media img { opacity: .5; }
+  /* Hero (client feedback Dec 2026): own portrait photo of van + trailer on mobile, clearly visible */
+  .hero-media picture { display: block; width: 100%; height: 100%; }
+  .hero-media img { opacity: .8; object-position: 50% 62%; }
 }
 /* Footer links: larger tap targets on touch screens */
 @media (hover: none) and (pointer: coarse) {
@@ -1093,4 +1094,19 @@ body.menu-open .cc-revisit, body.is-loading .cc-revisit { opacity: 0; visibility
 @media (max-width: 860px) {
   #licht.light { padding-bottom: 24px; }
   .partner { padding-top: 40px; }
+}
+
+/* ============================================================
+   Client feedback Dec 2026 (Loom 16:00-16:34)
+   ============================================================ */
+/* Mobile menu: calm dark background instead of the red pattern, more space between links */
+.menu-bg, .menu-bg.menu-bg { background: radial-gradient(120% 70% at 100% 0%, rgba(213,51,52,.28), transparent 60%), var(--bg); background-image: radial-gradient(120% 70% at 100% 0%, rgba(213,51,52,.28), transparent 60%); background-color: var(--bg); background-blend-mode: normal; }
+.menu-links { display: flex; flex-direction: column; gap: clamp(14px, 3.2vh, 30px); }
+.menu-links a { color: #fff; line-height: 1.15; padding-bottom: clamp(12px, 2.4vh, 22px); border-bottom: 1px solid rgba(255,255,255,.1); }
+.menu-links a em { color: var(--red-2, #e0484a); opacity: 1; }
+.menu-foot { color: rgba(255,255,255,.75); gap: 10px; }
+/* Header: no height change and no animated blur on touch devices - that made it jump */
+@media (max-width: 860px) {
+  .hdr { transition: transform .45s var(--ease), background .3s; will-change: transform; }
+  .hdr, .hdr.is-scrolled { padding-top: 14px; padding-bottom: 14px; }
 }

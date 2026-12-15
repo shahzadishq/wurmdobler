@@ -53,16 +53,37 @@
   }
 
   /* ---------- Header ---------- */
-  var hdr = document.getElementById("hdr");
-  var lastY = 0;
-  function onScroll() {
-    var sy = window.scrollY;
-    hdr.classList.toggle("is-scrolled", sy > 40);
-    var dy = sy - lastY;
-    if (Math.abs(dy) < 8) return; /* ignore tiny touch jitter so the header does not flicker */
-    if (!body.classList.contains("menu-open")) hdr.classList.toggle("is-hidden", dy > 0 && sy > 400);
-    lastY = sy;
+  /* Client feedback (Loom 16:17): on mobile the header jumped while scrolling up/down.
+     It now only hides/shows after a clear scroll in one direction (accumulated distance),
+     ignores the iOS bounce at the very top/bottom and toggles at most once per frame.
+     body.hdr-hidden lets other sticky bars (e.g. the service tabs) follow the header. */
+  function headerController(hdr, getY) {
+    var lastY = getY(), acc = 0, hidden = false, ticking = false;
+    function setHidden(h) {
+      if (h === hidden) return;
+      hidden = h; hdr.classList.toggle("is-hidden", h); body.classList.toggle("hdr-hidden", h);
+    }
+    function update() {
+      ticking = false;
+      var y = getY(), max = document.documentElement.scrollHeight - window.innerHeight;
+      hdr.classList.toggle("is-scrolled", y > 40);
+      if (body.classList.contains("menu-open") || y < 0 || y > max - 2) { lastY = y; return; }
+      if (y < 120) { setHidden(false); acc = 0; lastY = y; return; }
+      var dy = y - lastY; lastY = y;
+      if (!dy) return;
+      if ((dy > 0) !== (acc > 0)) acc = 0;       /* direction changed: start counting again */
+      acc += dy;
+      if (acc > 60 && y > 400) setHidden(true);
+      else if (acc < -40) setHidden(false);
+    }
+    return function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   }
+  var hdr = document.getElementById("hdr");
+  var onScroll = headerController(hdr, function () { return window.scrollY; });
+  function setHdrH() { document.documentElement.style.setProperty("--hdr-h", Math.round(hdr.getBoundingClientRect().height) + "px"); }
+  setHdrH(); window.addEventListener("resize", setHdrH); window.addEventListener("load", setHdrH);
+  hdr.addEventListener("transitionend", setHdrH);
+  if ("ResizeObserver" in window) new ResizeObserver(setHdrH).observe(hdr);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
