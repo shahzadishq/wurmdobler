@@ -1110,3 +1110,12 @@ body.menu-open .cc-revisit, body.is-loading .cc-revisit { opacity: 0; visibility
   .hdr { transition: transform .45s var(--ease), background .3s; will-change: transform; }
   .hdr, .hdr.is-scrolled { padding-top: 14px; padding-bottom: 14px; }
 }
+
+/* Service-name strip: moves permanently on its own, not with the scroll (client feedback Dec 2026).
+   Each row holds the text twice, so sliding by -50% loops seamlessly. */
+@keyframes kinetic-left { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+@keyframes kinetic-right { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
+.kinetic-row { animation: kinetic-left 38s linear infinite; }
+.kinetic-row[data-dir="-1"] { animation-name: kinetic-right; animation-duration: 44s; }
+@media (max-width: 860px) { .kinetic-row { animation-duration: 26s; } .kinetic-row[data-dir="-1"] { animation-duration: 30s; } }
+@media (prefers-reduced-motion: reduce) { .kinetic-row { animation: none; } }

@@ -400,10 +400,7 @@
   });
 
   /* ---------- Kinetic rows tied to scroll ---------- */
-  gsap.utils.toArray(".kinetic-row").forEach(function (row) {
-    var dir = parseFloat(row.dataset.dir) || 1;
-    gsap.fromTo(row, { xPercent: dir > 0 ? 0 : -30 }, { xPercent: dir > 0 ? -30 : 0, ease: "none", scrollTrigger: { trigger: ".kinetic", start: "top bottom", end: "bottom top", scrub: true } });
-  });
+  /* Kinetic rows now run continuously via CSS (client feedback: not tied to scroll). */
 
   /* ---------- Process line ---------- */
   /* Client feedback (Loom 14:54): the line and the steps move with the scroll -
