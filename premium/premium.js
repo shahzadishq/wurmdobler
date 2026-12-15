@@ -368,11 +368,17 @@
   mm.add("(min-width: 861px)", function () {
     gsap.utils.toArray(".wcol").forEach(function (col) {
       var sp = parseFloat(col.dataset.speed) || 0;
-      gsap.fromTo(col, { y: -sp }, { y: sp, ease: "none", scrollTrigger: { trigger: ".works-cols", start: "top bottom", end: "bottom top", scrub: true } });
+      gsap.fromTo(col, { y: -sp }, { y: sp, ease: "none", scrollTrigger: { trigger: ".works-cols", start: "top bottom", end: "bottom top", scrub: 1.5 } });
     });
   });
+  /* Client feedback (Loom 14:26): cards must not pop in once and then sit still.
+     The reveal is tied to the scroll position: scrolling down opens each card,
+     scrolling up closes it again, with a soft lag (scrub) so it never feels too fast. */
   gsap.utils.toArray(".work").forEach(function (w) {
-    reveal(w, { clipPath: "inset(100% 0% 0% 0% round 22px)", duration: 1.4, ease: "expo.inOut" }, w, "0px 0px -5% 0px");
+    var img = w.querySelector("img");
+    var tl = gsap.timeline({ scrollTrigger: { trigger: w, start: "top bottom", end: "top 45%", scrub: 1.2 } });
+    tl.fromTo(w, { clipPath: "inset(100% 0% 0% 0% round 22px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", ease: "power2.out" }, 0);
+    if (img) tl.fromTo(img, { yPercent: 12 }, { yPercent: 0, ease: "power2.out" }, 0);
   });
 
   /* ---------- Kinetic rows tied to scroll ---------- */
@@ -382,9 +388,14 @@
   });
 
   /* ---------- Process line ---------- */
-  gsap.to("#stepFill", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#steps", start: "top 65%", end: "bottom 65%", scrub: true } });
+  /* Client feedback (Loom 14:54): the line and the steps move with the scroll -
+     forward when scrolling down, backwards when scrolling up - slower and smooth. */
+  gsap.to("#stepFill", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#steps", start: "top 75%", end: "bottom 45%", scrub: 1.5 } });
   gsap.utils.toArray(".step").forEach(function (s) {
-    ST.create({ trigger: s, start: "top 65%", onEnter: function () { s.classList.add("is-active"); }, onLeaveBack: function () { s.classList.remove("is-active"); } });
+    var inner = s.querySelectorAll(".step-n, h3, p");
+    gsap.fromTo(inner, { autoAlpha: 0.15, y: 50 }, { autoAlpha: 1, y: 0, ease: "power2.out", stagger: 0.08,
+      scrollTrigger: { trigger: s, start: "top 92%", end: "top 55%", scrub: 1.5 } });
+    ST.create({ trigger: s, start: "top 60%", onEnter: function () { s.classList.add("is-active"); }, onLeaveBack: function () { s.classList.remove("is-active"); } });
   });
 
   /* ---------- Partner entrance ---------- */
