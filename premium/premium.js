@@ -405,12 +405,16 @@
   /* ---------- Process line ---------- */
   /* Client feedback (Loom 14:54): the line and the steps move with the scroll -
      forward when scrolling down, backwards when scrolling up - slower and smooth. */
-  gsap.to("#stepFill", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#steps", start: "top 75%", end: "bottom 45%", scrub: 1.5 } });
+  /* Client feedback (Dec 15): on mobile the line looked full and all texts bright at once.
+     The tip of the red line is now pinned to the middle of the screen (start/end at 50%),
+     so it visibly grows while scrolling on every screen size; each step lights up
+     only when the line reaches it, and dims again when scrolling back up. */
+  gsap.to("#stepFill", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "#steps", start: "top 50%", end: "bottom 50%", scrub: 0.6 } });
   gsap.utils.toArray(".step").forEach(function (s) {
     var inner = s.querySelectorAll(".step-n, h3, p");
-    gsap.fromTo(inner, { autoAlpha: 0.15, y: 50 }, { autoAlpha: 1, y: 0, ease: "power2.out", stagger: 0.08,
-      scrollTrigger: { trigger: s, start: "top 92%", end: "top 55%", scrub: 1.5 } });
-    ST.create({ trigger: s, start: "top 60%", onEnter: function () { s.classList.add("is-active"); }, onLeaveBack: function () { s.classList.remove("is-active"); } });
+    gsap.fromTo(inner, { autoAlpha: 0.15, y: 40 }, { autoAlpha: 1, y: 0, ease: "power2.out", stagger: 0.06,
+      scrollTrigger: { trigger: s, start: "top 85%", end: "top 50%", scrub: 0.8 } });
+    ST.create({ trigger: s, start: "top 50%", onEnter: function () { s.classList.add("is-active"); }, onLeaveBack: function () { s.classList.remove("is-active"); } });
   });
 
   /* ---------- Partner entrance ---------- */
