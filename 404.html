@@ -2,16 +2,18 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
+<!-- 404 is served at any URL depth: pick the site root so the same file works on GitHub Pages (/wurmdobler/) and on wurmdobler-elektro.de (/) -->
+<script>document.write('<base href="' + (/\.github\.io$/.test(location.hostname) ? "/wurmdobler/" : "/") + '">');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Seite nicht gefunden (404) | AW Elektrotechnik</title>
 <meta name="description" content="Die angeforderte Seite wurde nicht gefunden." />
 <meta name="robots" content="noindex, follow" />
 <meta name="theme-color" content="#0d0e12" />
-<link rel="stylesheet" href="/wurmdobler/premium/premium.css?v=11" />
-<link rel="stylesheet" href="/wurmdobler/premium/pages.css?v=13" />
-<link rel="icon" href="/wurmdobler/assets/img/favicon-32.png" sizes="32x32" />
-<link rel="manifest" href="/wurmdobler/site.webmanifest" />
-<link rel="apple-touch-icon" href="/wurmdobler/assets/img/favicon-192.png" />
+<link rel="stylesheet" href="premium/premium.css?v=11" />
+<link rel="stylesheet" href="premium/pages.css?v=13" />
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="apple-touch-icon" href="assets/img/favicon-192.png" />
 </head>
 <body class="page">
 
@@ -22,15 +24,15 @@
 
 <!-- ============ HEADER ============ -->
 <header class="hdr" id="hdr">
-  <a href="/wurmdobler/" class="hdr-brand" aria-label="AW Elektrotechnik Startseite">
-    <span class="logo-anim"><img decoding="async" width="315" height="150" src="/wurmdobler/assets/logos/aw-logo.png" alt="AW Elektrotechnik" /><img decoding="async" width="66" height="105" class="logo-spark" src="/wurmdobler/assets/img/electricity-dark.gif" alt="" aria-hidden="true" /></span>
+  <a href="./" class="hdr-brand" aria-label="AW Elektrotechnik Startseite">
+    <span class="logo-anim"><img decoding="async" width="315" height="150" src="assets/logos/aw-logo.png" alt="AW Elektrotechnik" /><img decoding="async" width="66" height="105" class="logo-spark" src="assets/img/electricity-dark.gif" alt="" aria-hidden="true" /></span>
     <span>Elektrotechnik <small>Alexander Wurmdobler</small></span>
   </a>
   <nav class="hdr-nav" aria-label="Hauptnavigation">
-    <a href="/wurmdobler/" class="link-roll"><span data-t="Startseite">Startseite</span></a>
-    <a href="/wurmdobler/uber-uns/" class="link-roll"><span data-t="Über uns">Über uns</span></a>
-    <a href="/wurmdobler/unsere-dienstleistungen/" class="link-roll"><span data-t="Unsere Dienstleistungen">Unsere Dienstleistungen</span></a>
-    <a href="/wurmdobler/faq/" class="link-roll"><span data-t="FAQ">FAQ</span></a>
+    <a href="./" class="link-roll"><span data-t="Startseite">Startseite</span></a>
+    <a href="uber-uns/" class="link-roll"><span data-t="Über uns">Über uns</span></a>
+    <a href="unsere-dienstleistungen/" class="link-roll"><span data-t="Unsere Dienstleistungen">Unsere Dienstleistungen</span></a>
+    <a href="faq/" class="link-roll"><span data-t="FAQ">FAQ</span></a>
     <a href="mailto:info@wurmdobler-elektro.de" class="link-roll"><span data-t="Kontakt">Kontakt</span></a>
   </nav>
   <div class="hdr-right">
@@ -47,12 +49,12 @@
 <div class="menu" id="menu" aria-hidden="true">
   <div class="menu-bg"></div>
   <div class="menu-inner">
-    <a href="/wurmdobler/" class="menu-brand"><img decoding="async" width="315" height="150" src="/wurmdobler/assets/logos/aw-logo.png" alt="AW Elektrotechnik" /><span>Elektrotechnik <small>Alexander Wurmdobler</small></span></a>
+    <a href="./" class="menu-brand"><img decoding="async" width="315" height="150" src="assets/logos/aw-logo.png" alt="AW Elektrotechnik" /><span>Elektrotechnik <small>Alexander Wurmdobler</small></span></a>
     <nav class="menu-links">
-      <a href="/wurmdobler/"><em>01</em><span>Startseite</span></a>
-      <a href="/wurmdobler/uber-uns/"><em>02</em><span>Über uns</span></a>
-      <a href="/wurmdobler/unsere-dienstleistungen/"><em>03</em><span>Unsere Dienstleistungen</span></a>
-      <a href="/wurmdobler/faq/"><em>04</em><span>FAQ</span></a>
+      <a href="./"><em>01</em><span>Startseite</span></a>
+      <a href="uber-uns/"><em>02</em><span>Über uns</span></a>
+      <a href="unsere-dienstleistungen/"><em>03</em><span>Unsere Dienstleistungen</span></a>
+      <a href="faq/"><em>04</em><span>FAQ</span></a>
       <a href="mailto:info@wurmdobler-elektro.de"><em>05</em><span>Kontakt</span></a>
     </nav>
     <div class="menu-foot">
@@ -66,7 +68,7 @@
 
 <!-- ============ 404 ============ -->
 <section class="e404">
-  <div class="e404-media"><img fetchpriority="high" decoding="async" width="1920" height="1080" src="/wurmdobler/assets/photos/404-van.webp" alt="" /><div class="e404-shade"></div></div>
+  <div class="e404-media"><img fetchpriority="high" decoding="async" width="1920" height="1080" src="assets/photos/404-van.webp" alt="" /><div class="e404-shade"></div></div>
   <svg class="hero-circuit" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
     <path class="trace" d="M-20 700 H340 L420 620 H760 L820 680 H1100 L1180 600 H1620" />
     <path class="pulse" d="M-20 700 H340 L420 620 H760 L820 680 H1100 L1180 600 H1620" />
@@ -77,10 +79,10 @@
     <h1 class="e404-title">Hier fließt leider <em>kein Strom</em>.</h1>
     <p class="e404-lead">Diese Seite gibt es nicht (mehr) – vielleicht hat sich in der Adresse ein Tippfehler eingeschlichen. Kein Problem: Unser Firmenwagen kennt den Weg. Hier geht es weiter:</p>
     <nav class="e404-links" aria-label="Weiter zu">
-      <a href="/wurmdobler/" class="e404-card"><small>01</small><b>Startseite</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a href="/wurmdobler/unsere-dienstleistungen/" class="e404-card"><small>02</small><b>Dienstleistungen</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a href="/wurmdobler/uber-uns/" class="e404-card"><small>03</small><b>Über uns</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a href="/wurmdobler/faq/" class="e404-card"><small>04</small><b>FAQ</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a href="./" class="e404-card"><small>01</small><b>Startseite</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a href="unsere-dienstleistungen/" class="e404-card"><small>02</small><b>Dienstleistungen</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a href="uber-uns/" class="e404-card"><small>03</small><b>Über uns</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a href="faq/" class="e404-card"><small>04</small><b>FAQ</b><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </nav>
     <div class="e404-contact">
       <a href="tel:+4917681789504" class="btn-pill"><span>+49 176 81789504</span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
@@ -95,28 +97,28 @@
   <div class="wrap">
     <div class="ftr-top ftr-top-5">
       <div class="ftr-brand">
-        <a href="/wurmdobler/" class="ftr-lockup" aria-label="AW Elektrotechnik – Startseite">
-          <span class="logo-anim"><img loading="lazy" decoding="async" width="315" height="150" src="/wurmdobler/assets/logos/aw-logo.png" alt="AW Elektrotechnik" /><img loading="lazy" decoding="async" width="66" height="105" class="logo-spark" src="/wurmdobler/assets/img/electricity-dark.gif" alt="" aria-hidden="true" /></span>
+        <a href="./" class="ftr-lockup" aria-label="AW Elektrotechnik – Startseite">
+          <span class="logo-anim"><img loading="lazy" decoding="async" width="315" height="150" src="assets/logos/aw-logo.png" alt="AW Elektrotechnik" /><img loading="lazy" decoding="async" width="66" height="105" class="logo-spark" src="assets/img/electricity-dark.gif" alt="" aria-hidden="true" /></span>
           <span class="ftr-word">Elektrotechnik<small>Alexander Wurmdobler</small></span>
         </a>
         <p>Ihr zuverlässiger Partner für Elektroprojekte im privaten und gewerblichen Bereich, von der Planung bis zur fachgerechten Umsetzung.</p>
       </div>
-      <div><h4>Leistungen</h4><ul><li><a href="/wurmdobler/unsere-dienstleistungen/#netzwerktechnik">Netzwerktechnik</a></li><li><a href="/wurmdobler/unsere-dienstleistungen/#sicherheitstechnik">Sicherheitstechnik</a></li><li><a href="/wurmdobler/unsere-dienstleistungen/#kernbohrungen">Kernbohrungen</a></li><li><a href="/wurmdobler/unsere-dienstleistungen/#lichtsysteme">Lichtsysteme</a></li><li><a href="/wurmdobler/unsere-dienstleistungen/#schaltschrankbau">Schaltschrankbau</a></li><li><a href="/wurmdobler/unsere-dienstleistungen/#kommunikationstechnik">Kommunikationstechnik</a></li><li><a href="/wurmdobler/unsere-dienstleistungen/#smart-home">Smart-Home-Systeme</a></li></ul></div>
-      <div><h4>Seiten</h4><ul><li><a href="/wurmdobler/">Startseite</a></li><li><a href="/wurmdobler/uber-uns/">Über uns</a></li><li><a href="/wurmdobler/unsere-dienstleistungen/">Dienstleistungen</a></li><li><a href="/wurmdobler/faq/">FAQ</a></li><li><a href="mailto:info@wurmdobler-elektro.de">Kontakt</a></li></ul></div>
-      <div><h4>Rechtliches</h4><ul><li><a href="/wurmdobler/impressum/">Impressum</a></li><li><a href="/wurmdobler/agb/">AGB</a></li><li><a href="/wurmdobler/datenschutz/">Datenschutz</a></li><li><a href="/wurmdobler/widerrufsbelehrung/">Widerrufsbelehrung</a></li></ul></div>
+      <div><h4>Leistungen</h4><ul><li><a href="unsere-dienstleistungen/#netzwerktechnik">Netzwerktechnik</a></li><li><a href="unsere-dienstleistungen/#sicherheitstechnik">Sicherheitstechnik</a></li><li><a href="unsere-dienstleistungen/#kernbohrungen">Kernbohrungen</a></li><li><a href="unsere-dienstleistungen/#lichtsysteme">Lichtsysteme</a></li><li><a href="unsere-dienstleistungen/#schaltschrankbau">Schaltschrankbau</a></li><li><a href="unsere-dienstleistungen/#kommunikationstechnik">Kommunikationstechnik</a></li><li><a href="unsere-dienstleistungen/#smart-home">Smart-Home-Systeme</a></li></ul></div>
+      <div><h4>Seiten</h4><ul><li><a href="./">Startseite</a></li><li><a href="uber-uns/">Über uns</a></li><li><a href="unsere-dienstleistungen/">Dienstleistungen</a></li><li><a href="faq/">FAQ</a></li><li><a href="mailto:info@wurmdobler-elektro.de">Kontakt</a></li></ul></div>
+      <div><h4>Rechtliches</h4><ul><li><a href="impressum/">Impressum</a></li><li><a href="agb/">AGB</a></li><li><a href="datenschutz/">Datenschutz</a></li><li><a href="widerrufsbelehrung/">Widerrufsbelehrung</a></li></ul></div>
       <div><h4>Kontakt</h4><ul class="ftr-contact"><li><svg class="ftr-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+4917681789504">+49 176 81789504</a></li><li><svg class="ftr-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@wurmdobler-elektro.de">info@wurmdobler-elektro.de</a></li><li><svg class="ftr-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Taulerstraße 24, 81739 München<br />Wilhelmstraße 2, 93468 Miltach</span></li><li><svg class="ftr-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Öffnungszeiten</b>Mo. – Fr.: 08:00 – 17:00</span></li><li><svg class="ftr-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>Telefonisch am besten erreichbar</b>Do. &amp; Fr.: 10:00 – 15:00</span></li></ul></div>
     </div>
     <div class="ftr-mega" aria-hidden="true"><span>WURMDOBLER</span></div>
     <div class="ftr-bottom">
       <p>© <span id="year"></span> AW Elektrotechnik · Alexander Wurmdobler</p>
-      <div class="ftr-bottom-links"><button type="button" class="ftr-cc" data-consent-open>Cookie-Einstellungen</button><a href="/wurmdobler/datenschutz/">Datenschutz</a><a href="/wurmdobler/impressum/">Impressum</a><a href="#top" class="to-top link-roll"><span data-t="Nach oben ↑">Nach oben ↑</span></a></div>
+      <div class="ftr-bottom-links"><button type="button" class="ftr-cc" data-consent-open>Cookie-Einstellungen</button><a href="datenschutz/">Datenschutz</a><a href="impressum/">Impressum</a><a href="#top" class="to-top link-roll"><span data-t="Nach oben ↑">Nach oben ↑</span></a></div>
     </div>
   </div>
 </footer>
 
 <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Schließen">×</button><img alt="" /></div>
-<script src="/wurmdobler/assets/vendor/lenis.min.js" defer></script>
-<script src="/wurmdobler/premium/pages.js?v=10" defer></script>
-<script src="/wurmdobler/premium/consent.js?v=5" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="premium/pages.js?v=10" defer></script>
+<script src="premium/consent.js?v=5" defer></script>
 </body>
 </html>
